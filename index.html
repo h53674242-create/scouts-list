@@ -311,9 +311,12 @@ body {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 14px;
-  opacity: 0.5;
+  font-size: 12px;
+  opacity: 0.4;
+  z-index: 2;
 }
+
+.tile.locked .tile-top { padding-right: 24px; }
 
 /* ═══════════════════════════════════ */
 /* ─── ARTICLE VIEW ─── */
@@ -1010,10 +1013,10 @@ const TECHS = [
   {
     name: "Vibe Coding",
     icon: "🎵",
-    month: "2026-01",
+    month: "2025-01",
     category: "concept",
     tag: null,
-    discovered: "2026-01-10", released: "Jan 2026",
+    discovered: "2025-01-10", released: "Jan 2025",
     subtitle: "Building software by describing what you want in plain English.",
     article: `
       <h2>What is Vibe Coding?</h2>
