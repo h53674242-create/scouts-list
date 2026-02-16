@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scout's List — AI tech worth knowing about</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f6;
+  --surface: #fff;
+  --surface-alt: #f3f1ec;
+  --border: #e5e2da;
+  --border-light: #eeece6;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #999;
+  --text-faint: #bbb;
+  --accent: #1a1a1a;
+  --accent-color: #2d5a27;
+  --accent-bg: #2d5a2710;
+  --red: #c0392b;
+  --blue: #2c5aa0;
+  --purple: #6b3fa0;
+  --orange: #c06f20;
+  --green: #2d5a27;
+  --tag-hot: #c0392b;
+  --tag-new: #2d5a27;
+  --tag-rising: #c06f20;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── VIEWS ─── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── HEADER ─── */
+.header {
+  padding: 60px 24px 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.header-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+.header-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2.5s ease infinite;
+}
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.header h1 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.header h1 em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.header-sub {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+/* ─── EMAIL GATE ─── */
+.gate {
+  display: flex;
+  gap: 0;
+  max-width: 440px;
+  margin-bottom: 12px;
+}
+
+.gate input {
+  flex: 1;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.gate input::placeholder { color: var(--text-faint); }
+.gate input:focus { border-color: var(--green); }
+
+.gate button {
+  padding: 14px 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 0 10px 10px 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.gate button:hover { background: #333; }
+
+.gate-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+.gate-success {
+  display: none;
+  padding: 12px 18px;
+  background: var(--accent-bg);
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 440px;
+  margin-bottom: 40px;
+}
+
+/* ─── STATS ─── */
+.stats {
+  display: flex;
+  gap: 48px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.stat-num {
+  font-family: 'Newsreader', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+  display: block;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+/* ─── MONTH SECTIONS ─── */
+.months {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+.month-section { margin-bottom: 56px; }
+
+.month-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.month-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+}
+
+.month-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* ─── TILE GRID ─── */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  background: var(--surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  min-height: 160px;
+}
+
+.tile:hover {
+  border-color: var(--border);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px -8px rgba(0,0,0,0.08);
+}
+
+.tile-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tile-icon { font-size: 26px; flex-shrink: 0; }
+
+.tile-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.tile-tldr {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tile-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tile-tag {
+  font-size: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.tile-tag.hot { background: #c0392b15; color: var(--tag-hot); }
+.tile-tag.new { background: #2d5a2715; color: var(--tag-new); }
+.tile-tag.rising { background: #c06f2015; color: var(--tag-rising); }
+
+.tile-cat {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── LOCKED ─── */
+.tile.locked { cursor: pointer; }
+.tile.locked .tile-lock-icon { display: block; }
+
+.tile-lock-icon {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════ */
+/* ─── ARTICLE VIEW ─── */
+/* ═══════════════════════════════════ */
+
+.article-header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 40px;
+  transition: color 0.2s;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.article-back:hover { color: var(--text); }
+
+.article-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.article-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.article-badge.cat-framework { background: #2c5aa015; color: var(--blue); }
+.article-badge.cat-protocol { background: #6b3fa015; color: var(--purple); }
+.article-badge.cat-product { background: #c06f2015; color: var(--orange); }
+.article-badge.cat-concept { background: #2d5a2715; color: var(--green); }
+.article-badge.cat-model { background: #c0392b15; color: var(--red); }
+
+.article-badge.date { background: var(--surface-alt); color: var(--text-muted); }
+
+.article-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+
+.article-title {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.article-subtitle {
+  font-size: 19px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.article-divider {
+  width: 40px;
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 40px;
+}
+
+/* Article Body */
+.article-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+.article-body h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin: 48px 0 16px;
+  line-height: 1.3;
+}
+
+.article-body h2:first-child { margin-top: 0; }
+
+.article-body p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.article-body strong { color: var(--text); font-weight: 600; }
+
+.article-body .callout {
+  padding: 24px 28px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  border-left: 3px solid var(--green);
+  margin: 32px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.article-body .callout p { color: var(--text); margin-bottom: 8px; }
+.article-body .callout p:last-child { margin-bottom: 0; }
+
+.article-body ul {
+  margin: 16px 0 24px 24px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.article-body ul li { margin-bottom: 8px; }
+.article-body ul li strong { color: var(--text); }
+
+.article-body .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.article-body .stat-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.article-body .stat-card .num {
+  font-family: 'Newsreader', serif;
+  font-size: 28px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.article-body .stat-card .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.article-body .timeline {
+  border-left: 2px solid var(--border);
+  margin: 32px 0 32px 12px;
+  padding-left: 28px;
+}
+
+.article-body .timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.article-body .timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -35px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.article-body .timeline-item .date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.article-body .timeline-item p { margin-bottom: 0; }
+
+/* Tags at bottom */
+.article-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.article-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer a { color: var(--text-muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 640px) {
+  .header { padding: 40px 20px 0; }
+  .months { padding: 0 20px 80px; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; }
+  .tile { min-height: auto; padding: 16px; }
+  .stats { gap: 24px; flex-wrap: wrap; }
+  .gate { flex-direction: column; max-width: 100%; }
+  .gate input { border-right: 1.5px solid var(--border); border-radius: 10px 10px 0 0; }
+  .gate button { border-radius: 0 0 10px 10px; }
+  .article-header { padding: 32px 20px 0; }
+  .article-body { padding: 0 20px 80px; }
+  .article-body .stat-grid { grid-template-columns: 1fr 1fr; }
+  .footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LIST VIEW ═══ -->
+<div class="view active" id="listView">
+  <div class="header">
+    <div class="header-top">
+      <span class="header-logo">Updated Daily</span>
+      <span class="header-dot"></span>
+    </div>
+    <h1>Scout's <em>List</em></h1>
+    <p class="header-sub">The AI technologies that actually matter — curated daily by an agent that never stops scanning. No hype. No fluff. Just signal.</p>
+    
+    <div class="gate" id="gate">
+      <input type="email" id="email" placeholder="your@email.com" />
+      <button onclick="unlock()">Get full access</button>
+    </div>
+    <div class="gate-success" id="gateSuccess">✓ You're in. Full list unlocked.</div>
+    <p class="gate-note" id="gateNote">Free forever. Enter email to unlock the full list.</p>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-num" id="totalCount">0</span>
+        <span class="stat-label">Technologies</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="monthCount">0</span>
+        <span class="stat-label">This month</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Daily</span>
+        <span class="stat-label">Scan cycle</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="months" id="months"></div>
+  
+  <div class="footer">
+    <span>Scout's List — a <a href="https://huddleclaw.com">HuddleClaw</a> project</span>
+    <span>Powered by agents, curated for humans</span>
+  </div>
+</div>
+
+<!-- ═══ ARTICLE VIEW ═══ -->
+<div class="view" id="articleView">
+  <div class="article-header" id="articleHeader"></div>
+  <div class="article-body" id="articleBody"></div>
+  <div class="footer">
+    <span>Scout's List — a <a href="https://huddleclaw.com">HuddleClaw</a> project</span>
+    <span>Powered by agents, curated for humans</span>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const TECHS = [
+  {
+    name: "Kimi K2.5",
+    icon: "🌙",
+    month: "2026-01",
+    category: "model",
+    tag: "hot",
+    discovered: "2026-02-10",
+    released: "Jan 27, 2026",
+    subtitle: "Moonshot AI's open-source 1T parameter model that outperforms GPT-5.2 on key benchmarks.",
+    article: `
+      <h2>What is Kimi K2.5?</h2>
+      <p><strong>Kimi K2.5</strong> is an open-source multimodal model from Chinese AI lab Moonshot AI. It's a mixture-of-experts (MoE) architecture with 1 trillion total parameters but only 32 billion active at any time — meaning it's massive but efficient.</p>
+      <p>The "multimodal agentic" part is key: K2.5 isn't just a chatbot. It can see images, write code, use tools, and execute multi-step tasks autonomously. Moonshot calls it "Visual Agentic Intelligence."</p>
+
+      <div class="callout">
+        <p><strong>Why "K2.5" matters more than "K2":</strong> The original Kimi K2 (July 2025) was impressive but text-only. K2.5 adds native vision and agentic capabilities — it can look at a screenshot, understand what's happening, and take action. That's a different category of model.</p>
+      </div>
+
+      <h2>Why it matters</h2>
+      <ul>
+        <li><strong>Open-source and competitive</strong> — K2.5 outperforms GPT-5.2 on several benchmarks while being completely open-source. You can download and run it. This keeps pressure on closed-source labs to stay competitive.</li>
+        <li><strong>The agentic angle</strong> — most open-source models are chatbots. K2.5 is designed for agent workflows: visual coding, tool use, multi-step reasoning. It's what you'd actually plug into an agent framework.</li>
+        <li><strong>China's AI moment</strong> — Moonshot AI, based in Beijing, is proving that frontier AI isn't an American monopoly. The model was trained on 15 trillion tokens of mixed visual and text data.</li>
+      </ul>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="num">1T</span><span class="label">Total params</span></div>
+        <div class="stat-card"><span class="num">32B</span><span class="label">Active params</span></div>
+        <div class="stat-card"><span class="num">15T</span><span class="label">Training tokens</span></div>
+      </div>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Agent builders</strong> — if you're running agents locally or need an open-source backbone, K2.5 is now a serious contender. Test it on your specific use case.</p>
+      <p><strong>Startup founders</strong> — open-source models at this quality level mean you can build AI products without depending on (or paying) OpenAI or Anthropic. Your unit economics just changed.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">model</span>
+        <span class="article-tag">open-source</span>
+        <span class="article-tag">moonshot-ai</span>
+        <span class="article-tag">agentic</span>
+        <span class="article-tag">multimodal</span>
+      </div>
+    `
+  },
+  {
+    name: "MCP",
+    icon: "🔌",
+    month: "2025-11",
+    category: "protocol",
+    tag: "hot",
+    discovered: "2026-02-16", released: "Feb 2026",
+    released: "Nov 2025",
+    subtitle: "The universal API that lets any AI model talk to any tool.",
+    article: `
+      <h2>What is MCP?</h2>
+      <p><strong>Model Context Protocol (MCP)</strong> is an open standard created by Anthropic that provides a universal way for AI models to connect to external tools, databases, and services. Think of it as a USB-C port for AI — one standard connector that works with everything.</p>
+      <p>Before MCP, every AI integration was custom. Want your AI to read files? Custom code. Search the web? Different custom code. Access your CRM? Yet another integration. MCP replaces all of that with a single protocol.</p>
+      
+      <div class="callout">
+        <p><strong>The simplest way to understand MCP:</strong> Instead of teaching your AI how to use 100 different tools individually, MCP gives it one universal language to talk to all of them.</p>
+      </div>
+
+      <h2>Why it matters</h2>
+      <p>MCP is becoming foundational infrastructure for the AI agent ecosystem. Here's why:</p>
+      <ul>
+        <li><strong>Network effects</strong> — every tool that adds MCP support becomes instantly available to every AI model that speaks MCP. The more tools adopt it, the more valuable the protocol becomes.</li>
+        <li><strong>Lowered barrier</strong> — developers no longer need to build custom integrations for each AI provider. Build one MCP server and it works with Claude, GPT, Gemini, and any future model.</li>
+        <li><strong>Agent enablement</strong> — MCP is what makes AI agents actually useful. Without standardized tool access, agents are just chatbots. With MCP, they can take action in the real world.</li>
+      </ul>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="num">1,000+</span><span class="label">MCP servers</span></div>
+        <div class="stat-card"><span class="num">Every major</span><span class="label">AI framework</span></div>
+        <div class="stat-card"><span class="num">Open</span><span class="label">Source</span></div>
+      </div>
+
+      <h2>Key moments</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="date">Nov 2025</div><p>Anthropic open-sources MCP specification</p></div>
+        <div class="timeline-item"><div class="date">Dec 2025</div><p>OpenAI, Google, and major frameworks announce MCP support</p></div>
+        <div class="timeline-item"><div class="date">Feb 2026</div><p>1,000+ MCP servers available. "Vibe Trading" becomes first viral consumer use case.</p></div>
+      </div>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Developers</strong> building AI-powered products — MCP is rapidly becoming table stakes. If your product doesn't speak MCP, you're building a walled garden in an open ecosystem.</p>
+      <p><strong>Founders</strong> in the AI tools space — the opportunity is in building MCP servers for underserved verticals: legal, healthcare, real estate, finance. The protocol exists. The connectors don't.</p>
+      <p><strong>Enterprise teams</strong> evaluating AI adoption — MCP means you're not locked into any single AI provider. Your tool integrations work across all of them.</p>
+
+      <div class="callout">
+        <p><strong>Bottom line:</strong> MCP is to AI agents what HTTP was to the web. It's boring infrastructure that makes everything else possible. Ignore it at your peril.</p>
+      </div>
+
+      <div class="article-tags">
+        <span class="article-tag">protocol</span>
+        <span class="article-tag">infrastructure</span>
+        <span class="article-tag">open-source</span>
+        <span class="article-tag">anthropic</span>
+        <span class="article-tag">tool-use</span>
+      </div>
+    `
+  },
+  {
+    name: "Vibe Trading",
+    icon: "📈",
+    month: "2026-02",
+    category: "concept",
+    tag: "new",
+    discovered: "2026-02-16", released: "Feb 2026",
+    subtitle: "Describe what you want to trade. The agent executes it.",
+    article: `
+      <h2>What is Vibe Trading?</h2>
+      <p><strong>Vibe Trading</strong> is a term coined by deBridge for executing crypto trades using natural language through AI agents. Instead of navigating complex DEX interfaces, you simply describe what you want — "swap half my ETH to SOL if the price drops below X" — and an agent handles the execution across chains.</p>
+      <p>It builds on MCP (Model Context Protocol) as a universal trading API, meaning the agent can interact with multiple exchanges and blockchains through a single standardized interface.</p>
+
+      <div class="callout">
+        <p><strong>Think of it as:</strong> "Vibe Coding" but for financial markets. You describe the intent, the agent figures out the execution.</p>
+      </div>
+
+      <h2>Why it matters</h2>
+      <p>Vibe Trading is significant for two reasons — one obvious, one subtle:</p>
+      <p><strong>The obvious reason:</strong> It makes crypto trading accessible to anyone who can describe what they want in plain English. No more learning 15 different interfaces.</p>
+      <p><strong>The subtle reason:</strong> It's the first real consumer-facing application of MCP beyond developer tools. This is the pattern that will repeat across every industry — agents using standardized protocols to take action on behalf of humans.</p>
+      <ul>
+        <li><strong>The "Vibe ___" meta</strong> — After "Vibe Coding" went viral, the format is being applied everywhere: Vibe Trading, Vibe Marketing, Vibe Designing. Each one represents the same shift: describe intent, let agents execute.</li>
+        <li><strong>Cross-chain by default</strong> — the agent doesn't care which blockchain. MCP abstracts it away. This is how interoperability problems actually get solved — not by technical standards committees, but by AI agents that just figure it out.</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Fintech builders</strong> — the trading interface is about to get disrupted. If your product requires users to learn a complex UI, an agent layer is coming for you.</p>
+      <p><strong>Content creators</strong> — the "Vibe ___" naming format is a trending content pattern right now. First-mover advantage on applying it to your niche.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">concept</span>
+        <span class="article-tag">defi</span>
+        <span class="article-tag">mcp</span>
+        <span class="article-tag">agents</span>
+        <span class="article-tag">trading</span>
+      </div>
+    `
+  },
+  {
+    name: "OpenClaw",
+    icon: "🦞",
+    month: "2025-12",
+    category: "framework",
+    tag: "hot",
+    discovered: "2026-02-15", released: "2025",
+    subtitle: "The open-source framework that gives AI agents a computer, memory, and tools.",
+    article: `
+      <h2>What is OpenClaw?</h2>
+      <p><strong>OpenClaw</strong> is an open-source AI agent framework that turns language models into persistent, tool-using agents. Instead of a chatbot that forgets you after every conversation, OpenClaw gives AI agents a workspace on your computer with file access, browser control, shell commands, persistent memory, and scheduled tasks.</p>
+      <p>It hit <strong>200,000 GitHub stars</strong> in February 2026, making it the fastest-growing open source AI project.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="num">200K+</span><span class="label">GitHub stars</span></div>
+        <div class="stat-card"><span class="num">Multi-agent</span><span class="label">Architecture</span></div>
+        <div class="stat-card"><span class="num">100+</span><span class="label">Skills available</span></div>
+      </div>
+
+      <h2>Why it matters</h2>
+      <p>OpenClaw represents a fundamental shift in how people interact with AI:</p>
+      <ul>
+        <li><strong>From chatbot to coworker</strong> — with persistent memory, agents remember context across conversations. They build up knowledge about your projects, preferences, and workflows over time.</li>
+        <li><strong>Real tool use</strong> — not simulated. OpenClaw agents can browse the web, write and execute code, manage files, send messages, and interact with APIs. They operate on your actual computer.</li>
+        <li><strong>Multi-agent coordination</strong> — run multiple specialized agents that communicate with each other. A research agent finds information, a writing agent produces content, a review agent checks quality.</li>
+        <li><strong>Skills ecosystem</strong> — community-built skills extend agent capabilities. Install a skill and your agent gains new abilities instantly.</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>The key insight:</strong> OpenClaw doesn't try to make AI smarter. It makes AI more capable by giving it access to the same tools humans use. The intelligence comes from the model. The agency comes from the framework.</p>
+      </div>
+
+      <h2>Key moments</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="date">2025</div><p>Peter Steinberger creates OpenClaw as an open-source project</p></div>
+        <div class="timeline-item"><div class="date">Jan 2026</div><p>Multi-agent support and skills marketplace launch</p></div>
+        <div class="timeline-item"><div class="date">Feb 2026</div><p>Hits 200K GitHub stars. Creator joins OpenAI. Project remains open source.</p></div>
+      </div>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Developers</strong> — if you're building anything with AI agents, OpenClaw is the framework to evaluate. The ecosystem is maturing fast.</p>
+      <p><strong>Entrepreneurs</strong> — OpenClaw enables solo operators to run businesses that previously required teams. Content production, research, outreach, monitoring — agents handle the repeatable work.</p>
+      <p><strong>Enterprise</strong> — the multi-agent architecture means you can deploy specialized agents for different departments, all coordinating through a central framework.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">framework</span>
+        <span class="article-tag">open-source</span>
+        <span class="article-tag">agents</span>
+        <span class="article-tag">multi-agent</span>
+        <span class="article-tag">tools</span>
+      </div>
+    `
+  },
+  {
+    name: "GPT-5.3 Codex",
+    icon: "⚡",
+    month: "2026-02",
+    category: "model",
+    tag: "hot",
+    discovered: "2026-02-16", released: "Feb 2026",
+    subtitle: "OpenAI's code generation model that changed the developer workflow.",
+    article: `
+      <h2>What is GPT-5.3 Codex?</h2>
+      <p><strong>GPT-5.3 Codex</strong> is OpenAI's latest code-specialized model. While GPT-5 handles general tasks, Codex is purpose-built for software development — writing, debugging, refactoring, and reasoning about complex codebases.</p>
+
+      <h2>Why it matters</h2>
+      <p>The jump from previous code models to GPT-5.3 Codex was significant enough that power users are calling it part of a "trifecta" with Claude Opus 4.6 and OpenClaw:</p>
+      <ul>
+        <li><strong>Multi-file reasoning</strong> — Codex can understand and modify entire project architectures, not just individual functions</li>
+        <li><strong>Debugging depth</strong> — traces issues across complex dependency chains that previously required senior engineer intuition</li>
+        <li><strong>The model pairing pattern</strong> — advanced users are combining Codex (for code) with Opus (for reasoning/strategy) rather than using one model for everything</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>The shift:</strong> The model war isn't about chat anymore. It's about code, reasoning, and tool use. Whichever model writes the best code wins the developer ecosystem.</p>
+      </div>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Developers</strong> — evaluate Codex for your specific codebase and language. Performance varies significantly by use case.</p>
+      <p><strong>Engineering leaders</strong> — the "trifecta" pattern (multiple specialized models) is how your best engineers are already working. Build workflows around it, not against it.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">model</span>
+        <span class="article-tag">openai</span>
+        <span class="article-tag">code-generation</span>
+        <span class="article-tag">developer-tools</span>
+      </div>
+    `
+  },
+  {
+    name: "Agent.ai",
+    icon: "🤖",
+    month: "2026-02",
+    category: "product",
+    tag: "rising",
+    discovered: "2026-02-16", released: "Feb 2026",
+    subtitle: "Dharmesh Shah's marketplace for hiring AI agents like freelancers.",
+    article: `
+      <h2>What is Agent.ai?</h2>
+      <p><strong>Agent.ai</strong> is a marketplace created by HubSpot co-founder Dharmesh Shah where you can discover, hire, and deploy AI agents for specific tasks. Think Fiverr or Upwork, but the freelancers are AI agents.</p>
+
+      <h2>Why it matters</h2>
+      <p>The agent marketplace category is consolidating rapidly. Agent.ai, Elite Agents, and AI Agent Layer are all competing to be the platform where businesses find and deploy AI agents.</p>
+      <ul>
+        <li><strong>The Fiverr moment</strong> — just as Fiverr commoditized freelance work, agent marketplaces are commoditizing AI capabilities. This is the distribution layer the agent economy was missing.</li>
+        <li><strong>Dharmesh's bet</strong> — when the co-founder of a $30B company (HubSpot) builds in a category, VCs and builders follow. This is a strong signal that the "agent-as-a-service" model is real.</li>
+        <li><strong>Specialization wins</strong> — the agents that succeed on these platforms are narrow specialists, not general-purpose assistants. An agent that's great at one thing beats one that's mediocre at everything.</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Agent builders</strong> — distribution is the hard part. Marketplaces solve it. If you've built a capable agent, listing it on a marketplace is the fastest path to users.</p>
+      <p><strong>Businesses</strong> — before building custom AI solutions, check if an agent already exists on a marketplace. The buy-vs-build calculation is shifting fast.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">product</span>
+        <span class="article-tag">marketplace</span>
+        <span class="article-tag">agents</span>
+        <span class="article-tag">saas</span>
+      </div>
+    `
+  },
+  {
+    name: "Rent a Human",
+    icon: "🧑‍💼",
+    month: "2026-02",
+    category: "concept",
+    tag: "new",
+    discovered: "2026-02-16", released: "Feb 2026",
+    subtitle: "When AI agents start hiring humans for physical tasks.",
+    article: `
+      <h2>What is "Rent a Human"?</h2>
+      <p><strong>Rent a Human</strong> describes a model where AI agents hire human workers for tasks that require a physical body — deliveries, in-person meetings, hardware installations, inspections, anything that can't be done from behind a screen.</p>
+      <p>The concept went viral through <strong>Greg Isenberg's</strong> post on X (1.5M views, 7.1K likes) in February 2026. But Isenberg wasn't just theorizing — he was describing platforms that are already being built.</p>
+      <p>Here's the mental shift: we've spent years asking "will AI replace humans?" The actual answer is weirder. AI won't replace you. <strong>It might become your boss.</strong></p>
+
+      <div class="callout">
+        <p><strong>The best analogy:</strong> Think of Uber, but instead of a human requesting a ride, it's an AI agent requesting a human to go do something in the physical world. The agent handles strategy, scheduling, and payment. The human handles the part that requires hands and feet.</p>
+      </div>
+
+      <h2>How it works</h2>
+      <p>The basic loop looks like this:</p>
+      <ul>
+        <li><strong>Agent identifies a physical task</strong> — maybe it's running a business and needs someone to deliver samples to a client, or it's managing a property and needs an inspection done</li>
+        <li><strong>Agent posts the task to a marketplace</strong> — with requirements, location, time window, and budget</li>
+        <li><strong>Human workers bid or accept</strong> — like TaskRabbit or Uber, but the "employer" is an AI agent</li>
+        <li><strong>Human completes the task, reports back</strong> — photos, confirmation, notes</li>
+        <li><strong>Agent verifies and pays</strong> — then feeds the result back into whatever workflow it's running</li>
+      </ul>
+      <p>The infrastructure for this doesn't fully exist yet. That's the opportunity.</p>
+
+      <h2>Why it matters</h2>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="num">1.5M</span><span class="label">Views on original post</span></div>
+        <div class="stat-card"><span class="num">7.1K</span><span class="label">Likes</span></div>
+        <div class="stat-card"><span class="num">1K+</span><span class="label">Reposts</span></div>
+      </div>
+
+      <p>This concept hit a nerve for a reason. Three things are converging at once:</p>
+      <ul>
+        <li><strong>Agents are getting real autonomy.</strong> With frameworks like OpenClaw, AI agents can now manage schedules, budgets, and multi-step workflows without human oversight for every decision. They're sophisticated enough to be "employers."</li>
+        <li><strong>The gig economy already normalized task-based work.</strong> Millions of people already accept short-term tasks from an app. The only difference is who's on the other side — a human product manager or an AI agent.</li>
+        <li><strong>Physical tasks are the last moat.</strong> AI can write code, design graphics, send emails, and analyze data. It cannot walk into a building. This makes physical-world capability the scarce resource that agents will pay a premium for.</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>The uncomfortable implication:</strong> If an AI agent can run a business more efficiently than a human founder — handling strategy, marketing, customer service, and finances — then the only jobs left are the ones that require a body. "Rent a Human" isn't dystopian. It might just be... accurate.</p>
+      </div>
+
+      <h2>Real examples emerging</h2>
+      <ul>
+        <li><strong>Property management agents</strong> — AI manages the tenant communications, rent collection, and maintenance scheduling. When something needs physical repair, it dispatches a human contractor.</li>
+        <li><strong>E-commerce agents</strong> — AI handles product sourcing, listing, pricing, and customer service. When inventory needs to be physically moved or inspected, it hires humans.</li>
+        <li><strong>Research agents</strong> — AI does the desk research, analysis, and report writing. When field research is needed (visiting a location, interviewing someone in person), it sends a human.</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Gig platform builders</strong> — TaskRabbit, Fiverr, and Uber weren't designed for AI clients. The first platform purpose-built for agent-to-human task routing has a massive opportunity. Think: APIs that agents can call directly, reputation systems that work for non-human employers, payment rails optimized for micro-tasks.</p>
+      <p><strong>Agent framework developers</strong> — if your agent can't dispatch physical tasks, it hits a ceiling. Building "hire a human" as a native capability (like a tool or skill) makes your framework dramatically more useful.</p>
+      <p><strong>Anyone thinking about career resilience</strong> — the skills that become most valuable in this world are the ones AI literally cannot do: physical presence, human judgment in ambiguous real-world situations, relationship building that requires being in a room. Lean into those.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">concept</span>
+        <span class="article-tag">future-of-work</span>
+        <span class="article-tag">gig-economy</span>
+        <span class="article-tag">agents</span>
+        <span class="article-tag">viral</span>
+        <span class="article-tag">greg-isenberg</span>
+      </div>
+    `
+  },
+  {
+    name: "Claude Opus 4.6",
+    icon: "🧠",
+    month: "2026-01",
+    category: "model",
+    tag: null,
+    discovered: "2026-01-28", released: "Jan 2026",
+    subtitle: "Anthropic's most capable model — where reasoning meets agency.",
+    article: `
+      <h2>What is Claude Opus 4.6?</h2>
+      <p><strong>Claude Opus 4.6</strong> is Anthropic's flagship AI model, combining advanced reasoning, extended thinking, and tool use in a single package. It's the "thinking" model — capable of working through complex, multi-step problems methodically.</p>
+
+      <h2>Why it matters</h2>
+      <ul>
+        <li><strong>Extended thinking</strong> — Opus can reason through problems step-by-step before responding, leading to significantly better outcomes on complex tasks</li>
+        <li><strong>Tool use quality</strong> — the gap between Opus and other models for agentic tasks (browsing, coding, file management) is significant</li>
+        <li><strong>The strategy model</strong> — power users pair Opus for strategy and reasoning with specialized models (like Codex) for execution</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Anyone building AI agents</strong> — Opus 4.6 is currently the benchmark for agentic capability. If your agent framework supports model selection, Opus should be your default for complex reasoning tasks.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">model</span>
+        <span class="article-tag">anthropic</span>
+        <span class="article-tag">reasoning</span>
+        <span class="article-tag">agents</span>
+      </div>
+    `
+  },
+  {
+    name: "Cursor",
+    icon: "▶️",
+    month: "2024-12",
+    category: "product",
+    tag: null,
+    discovered: "2026-01-15", released: "2024",
+    subtitle: "The AI-first code editor that proved native beats augmented.",
+    article: `
+      <h2>What is Cursor?</h2>
+      <p><strong>Cursor</strong> is a code editor built from the ground up around AI. Rather than adding AI features to an existing editor (like GitHub Copilot in VS Code), Cursor redesigned the entire editing experience with AI as the primary interaction model.</p>
+
+      <h2>Why it matters</h2>
+      <p>Cursor proved a crucial product lesson: <strong>AI-native tools beat AI-augmented tools.</strong> Instead of bolting AI onto existing workflows, rebuilding the workflow around AI produces dramatically better results.</p>
+      <ul>
+        <li><strong>Spawned a category</strong> — "Cursor for X" became the go-to pitch format for every vertical. Cursor for PMs, Cursor for designers, Cursor for lawyers. The pattern is: take a professional workflow, rebuild it AI-native.</li>
+        <li><strong>Vibe Coding enabler</strong> — Cursor made "vibe coding" practical. Describe what you want, iterate on the output, ship. The editor handles the translation.</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Product builders</strong> — if you're adding AI to an existing product, study Cursor's approach. The lesson isn't "add an AI sidebar." It's "rebuild the core interaction around AI."</p>
+
+      <div class="article-tags">
+        <span class="article-tag">product</span>
+        <span class="article-tag">developer-tools</span>
+        <span class="article-tag">ai-native</span>
+        <span class="article-tag">editor</span>
+      </div>
+    `
+  },
+  {
+    name: "Vibe Coding",
+    icon: "🎵",
+    month: "2026-01",
+    category: "concept",
+    tag: null,
+    discovered: "2026-01-10", released: "Jan 2026",
+    subtitle: "Building software by describing what you want in plain English.",
+    article: `
+      <h2>What is Vibe Coding?</h2>
+      <p><strong>Vibe Coding</strong> is a term coined by Andrej Karpathy for the practice of building software by describing what you want in natural language and letting AI write the code. You provide the vision and direction. The AI handles implementation.</p>
+
+      <div class="callout">
+        <p><strong>Karpathy's definition:</strong> "You just see stuff, say stuff, run stuff, and copy paste stuff, and it mostly works."</p>
+      </div>
+
+      <h2>Why it matters</h2>
+      <p>Vibe Coding isn't just a developer productivity trick. It's a fundamental expansion of who can build software:</p>
+      <ul>
+        <li><strong>Non-engineers building real products</strong> — founders, designers, and domain experts are shipping functional applications without writing code</li>
+        <li><strong>Speed over perfection</strong> — the feedback loop is: describe → generate → test → iterate. Ship in hours, not weeks.</li>
+        <li><strong>The "Vibe ___" pattern</strong> — the naming convention spread to every domain: Vibe Trading, Vibe Marketing, Vibe Designing. Each represents the same paradigm: intent-driven, agent-executed.</li>
+      </ul>
+
+      <h2>Who should pay attention</h2>
+      <p><strong>Everyone.</strong> Seriously. The ability to describe what you want and have it built is the most democratizing technology shift since the smartphone. If you have ideas but can't code, your excuse just expired.</p>
+
+      <div class="article-tags">
+        <span class="article-tag">concept</span>
+        <span class="article-tag">development</span>
+        <span class="article-tag">no-code</span>
+        <span class="article-tag">karpathy</span>
+      </div>
+    `
+  }
+];
+
+// ─── STATE ───
+let unlocked = localStorage.getItem('scouts-list-unlocked') === 'true';
+const FREE_VISIBLE = 1;
+
+function render() {
+  const months = {};
+  TECHS.forEach(t => {
+    if (!months[t.month]) months[t.month] = [];
+    months[t.month].push(t);
+  });
+
+  const sorted = Object.keys(months).sort().reverse();
+  const container = document.getElementById('months');
+  container.innerHTML = '';
+  let idx = 0;
+
+  sorted.forEach(month => {
+    const items = months[month];
+    const [y, m] = month.split('-');
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const name = monthNames[parseInt(m)-1] + ' ' + y;
+    
+    const sec = document.createElement('div');
+    sec.className = 'month-section';
+    sec.innerHTML = `
+      <div class="month-header">
+        <span class="month-name">${name}</span>
+        <span class="month-count">${items.length} technologies</span>
+      </div>
+      <div class="tiles"></div>
+    `;
+    container.appendChild(sec);
+    
+    const grid = sec.querySelector('.tiles');
+    items.forEach(tech => {
+      const locked = !unlocked && idx >= FREE_VISIBLE;
+      const tile = document.createElement('div');
+      tile.className = 'tile' + (locked ? ' locked' : '');
+      tile.innerHTML = `
+        <span class="tile-lock-icon">🔒</span>
+        <div class="tile-top">
+          <span class="tile-icon">${tech.icon}</span>
+          <span class="tile-name">${tech.name}</span>
+        </div>
+        <div class="tile-tldr">${tech.subtitle}</div>
+        <div class="tile-footer">
+          ${tech.tag ? `<span class="tile-tag ${tech.tag}">${tech.tag}</span>` : ''}
+          <span class="tile-cat">${tech.category}</span>
+          ${tech.released ? `<span class="tile-cat" style="margin-left:auto">${tech.released}</span>` : ''}
+        </div>
+      `;
+      if (!locked) {
+        tile.onclick = () => showArticle(tech);
+      } else {
+        tile.onclick = () => {
+          document.getElementById('email').focus();
+          document.getElementById('gate').style.boxShadow = '0 0 0 2px var(--green)';
+          setTimeout(() => document.getElementById('gate').style.boxShadow = '', 1500);
+        };
+      }
+      grid.appendChild(tile);
+      idx++;
+    });
+  });
+
+  document.getElementById('totalCount').textContent = TECHS.length;
+  document.getElementById('monthCount').textContent = TECHS.filter(t => t.month === '2026-02').length;
+
+  if (unlocked) {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('gateSuccess').style.display = 'block';
+    document.getElementById('gateNote').style.display = 'none';
+  }
+}
+
+function showArticle(tech) {
+  const catClass = 'cat-' + tech.category;
+  document.getElementById('articleHeader').innerHTML = `
+    <button class="article-back" onclick="showList()">← Back to list</button>
+    <div class="article-meta">
+      <span class="article-badge ${catClass}">${tech.category}</span>
+      ${tech.released ? `<span class="article-badge date">Released ${tech.released}</span>` : ''}
+      <span class="article-badge date">Added ${tech.discovered}</span>
+      ${tech.tag ? `<span class="article-badge ${catClass}">${tech.tag === 'hot' ? '🔥 Trending' : tech.tag === 'new' ? '✨ New' : '📈 Rising'}</span>` : ''}
+    </div>
+    <span class="article-icon">${tech.icon}</span>
+    <h1 class="article-title">${tech.name}</h1>
+    <p class="article-subtitle">${tech.subtitle}</p>
+    <div class="article-divider"></div>
+  `;
+  document.getElementById('articleBody').innerHTML = tech.article;
+  
+  document.getElementById('listView').classList.remove('active');
+  document.getElementById('articleView').classList.add('active');
+  window.scrollTo(0, 0);
+  
+  // Update URL without reload
+  history.pushState({ tech: tech.name }, '', '#' + tech.name.toLowerCase().replace(/[^a-z0-9]/g, '-'));
+}
+
+function showList() {
+  document.getElementById('articleView').classList.remove('active');
+  document.getElementById('listView').classList.add('active');
+  history.pushState({}, '', window.location.pathname);
+}
+
+function unlock() {
+  const email = document.getElementById('email').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('email').style.borderColor = 'var(--red)';
+    setTimeout(() => document.getElementById('email').style.borderColor = '', 1500);
+    return;
+  }
+  fetch('/api/waitlist', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, source: 'scouts-list' })
+  }).catch(() => {});
+  localStorage.setItem('scouts-list-unlocked', 'true');
+  unlocked = true;
+  render();
+}
+
+// Handle back button
+window.addEventListener('popstate', () => {
+  if (location.hash) {
+    const name = location.hash.slice(1).replace(/-/g, ' ');
+    const tech = TECHS.find(t => t.name.toLowerCase().replace(/[^a-z0-9]/g, ' ').includes(name));
+    if (tech) return showArticle(tech);
+  }
+  showList();
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showList(); });
+document.getElementById('email').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+render();
+
+// Check hash on load
+if (location.hash) {
+  const name = location.hash.slice(1).replace(/-/g, ' ');
+  const tech = TECHS.find(t => t.name.toLowerCase().replace(/[^a-z0-9]/g, ' ').includes(name));
+  if (tech) showArticle(tech);
+}
+</script>
+</body>
+</html>
